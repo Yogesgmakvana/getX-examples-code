@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:getx_operations/controllers/slider_counter.dart';
 
 class HOmeScreen extends StatefulWidget {
   const HOmeScreen({super.key});
@@ -11,6 +12,7 @@ class HOmeScreen extends StatefulWidget {
 }
 
 class _HOmeScreenState extends State<HOmeScreen> {
+  final SliderCounterController _sController=Get.put(SliderCounterController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,6 +20,7 @@ class _HOmeScreenState extends State<HOmeScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            //languages 
             ListTile(
               title: Text('message'.tr),
               subtitle: Text('name'.tr),
@@ -37,15 +40,35 @@ class _HOmeScreenState extends State<HOmeScreen> {
                 }, child: Text('hindi')),
               ],
             ),
+            //botoomsheet
             TextButton(onPressed:() {
               openBottomSheet();
             }, child: Text('bottomsheets')),
              SizedBox(
               height: 30,
              ),
+             //alert box
               TextButton(onPressed:() {
               openAlertBox();
             }, child: Text('alrt box')),
+
+            //slider
+         Obx((){
+          return   Column(
+            children: [
+               Slider(value:_sController.values.value,
+             onChanged:(value) {
+               _sController.sliderValue(value);
+             },),
+
+             Text('${_sController.values.value*100.floor()}%'),
+            ],
+          );
+             
+         },
+         
+         ),
+
           ],
         ),
       ),

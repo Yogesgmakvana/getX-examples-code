@@ -99,7 +99,81 @@ class Languages extends Translations{
 }   
 
 
-//alert dialog
+//bittomSheet
+
+  Future<void>openBottomSheet()async{
+   Get.bottomSheet(
+       BottomSheet(onClosing:() {
+         
+       }, builder: (context){
+        return Container(
+          height: Get.height * .5,
+          width: Get.width * .8,
+          decoration: BoxDecoration(
+            color: Colors.blueAccent,
+            borderRadius: BorderRadius.only(topLeft: Radius.circular(15),topRight: Radius.circular(15))
+          ),
+          child: Column(
+            children: [
+                ListTile(
+                   onTap: () {
+                    Get.changeTheme(ThemeData.dark());
+                  },
+                  title: Text('Dark Mode'),
+                  leading: Icon(Icons.dark_mode),
+                ),
+                 ListTile(
+                    onTap: () {
+                    Get.changeTheme(ThemeData.light());
+                  },
+                  title: Text('light Mode'),
+                  leading: Icon(Icons.light),
+                
+                ),
+
+                SizedBox(
+                  height: 70,
+                ),
+
+                OutlinedButton(onPressed:() {
+                  Get.back();
+                }, child: Text('Back')),
+            ],
+          ),
+        );
+       }),
+    );
+
+
+
+//Alert Dialog
+ Get.dialog(
+      Dialog(
+        child: AboutDialog(
+          applicationName: "GetX",
+        ),
+      ),
+    );
+
+
+
+Get.defaultDialog(
+     title: "Are you sure?",
+     onCancel: () {
+       Get.back();
+     },
+     onConfirm: () {
+       Get.back();
+     },
+     content: Column(
+      children: [
+        Text('you can Cancel and Confirm this Dialog'),
+      ],
+     ),
+    );
+    
+        
+
 
 
 

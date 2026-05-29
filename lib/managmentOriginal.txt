@@ -22,5 +22,8 @@
     -> child:Obx((){
         return Text(_controller_count.counter.toString());
     });
+
+
+    
      
 
