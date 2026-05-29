@@ -9,6 +9,9 @@
         RxBool,RxDouble,RxInt,RxString
          ->if you dont wanna use Rx You can use .obs(its reactive variable and observable to ckeck variable value chnage or not ),
 
+=>Rxn<T> ka matlab hota hai:
+Nullable Reactive Variable
+Ye GetX ka reactive wrapper hai jo null value ko bhi allow karta hai.
 
 =>RxInt counter=0.obs; ,RxDouble counter=0.111.obs;
 =>use in UI

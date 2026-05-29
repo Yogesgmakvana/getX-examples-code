@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:getx_operations/controllers/slider_counter.dart';
+import 'package:getx_operations/controllers/switch_controller.dart';
 
 class HOmeScreen extends StatefulWidget {
   const HOmeScreen({super.key});
@@ -13,6 +14,7 @@ class HOmeScreen extends StatefulWidget {
 
 class _HOmeScreenState extends State<HOmeScreen> {
   final SliderCounterController _sController=Get.put(SliderCounterController());
+  final SwitchController _switchController=Get.put(SwitchController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -68,6 +70,14 @@ class _HOmeScreenState extends State<HOmeScreen> {
          },
          
          ),
+
+         //switch
+         Obx((){
+          return Switch(value:_switchController.switchValue.value ,
+           onChanged: (value) {
+             _switchController.chnageValue(value);
+           },);
+         }),
 
           ],
         ),
