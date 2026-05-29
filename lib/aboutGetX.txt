@@ -1,0 +1,105 @@
+------------------------routing--------------------------------------------------------
+Get.to(HomeScreen());
+Get.back(SplashScreen());
+Get.toNamed('/details');
+Get.off(NextScreen());
+Get.offAll(NextScreen());
+
+ initialRoute: "/homeScreen",
+      getPages: [
+        GetPage(name: "/homeScreen", page:()=>HOmeScreen()),
+      ],
+
+
+
+-----------------controller-----------------------------------------------------------------
+Controller controller = Get.put(Controller()); // Rather Controller controller = Controller();
+controller.fetchApi();
+
+
+Controller controller = Get.find();
+//Yes, it looks like Magic, Get will find your controller, and will deliver it to you. You can have 1 million controllers instantiated, Get will always give you the right controller.
+
+Text(controller.textFromApi);
+
+-------------------------Chnage Themening----------------------------------------------------
+Get.changeTheme(ThemeData.light());
+Get.changeTheme(ThemeData.dart());
+
+
+//Medial Query using Get.height and Get.width
+
+Container(
+
+    height:Get.height * .2;
+    width:Get.width * .4;
+),
+
+
+
+------------------------------- chnage app labguage -------------------------------------------------------------
+=> main.dart
+
+GetMaterialApp(
+      locale: Locale('en','US'),
+      fallbackLocale: Locale('en','US'),//by default language
+      title: 'Flutter Demo',
+      translations: Languages(),
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+      ),
+      initialRoute: "/homeScreen",
+      getPages: [
+        GetPage(name: "/homeScreen", page:()=>HOmeScreen()),
+      ],
+      home: HOmeScreen(),
+    );
+=>Ui
+ ListTile(
+              title: Text('message'.tr),
+              subtitle: Text('name'.tr),
+            ),
+            SizedBox(
+              height: 50,
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                OutlinedButton(onPressed:() {
+                  Get.updateLocale(Locale('eng','US'));
+                }, child: Text('English')),
+                                OutlinedButton(onPressed:() {
+                  Get.updateLocale(Locale('hindi','IND'));
+                }, child: Text('hindi')),
+              ],
+            ),
+
+
+=> languages.dart
+   
+import 'package:get/get_navigation/src/root/internacionalization.dart';
+
+class Languages extends Translations{
+
+  @override
+  Map<String,Map<String,String>>get keys=>{
+     'en_US':{
+      'message':'What is Your Name',
+      'name':'Yogesh Makwana',
+     },
+
+     'hindi_IND':{
+      'message':'आपका क्या नाम है',
+      'name':'योगेश मकवाना',
+     }
+
+
+  };
+}   
+
+
+//alert dialog
+
+
+

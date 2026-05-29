@@ -1,0 +1,26 @@
+=>when you use the set state its rebuild full flutter tree and its very costly for memory management and 
+ make you system lazt
+  
+  => so, its time to use GetX Statemanagement 
+
+
+=>create Controller/CounterController.dart 
+     =>any data type come from getX class 
+        RxBool,RxDouble,RxInt,RxString
+         ->if you dont wanna use Rx You can use .obs(its reactive variable and observable to ckeck variable value chnage or not ),
+
+
+=>RxInt counter=0.obs; ,RxDouble counter=0.111.obs;
+=>use in UI
+  -> final CounterController _controller_count=Get.put(CounterController()); ///dependency injection(globally initiliazed)
+  ->show in Ui
+   -> omTap(){
+    _controller_count.inscrementCounter();
+   }
+
+   ->chnage listed obx:()=> //observable value
+    -> child:Obx((){
+        return Text(_controller_count.counter.toString());
+    });
+     
+
