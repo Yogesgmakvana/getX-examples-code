@@ -16,3 +16,40 @@ Get.lazyPut<ProfileController>(() => ProfileController());
 Get.lazyPut<SettingsController>(() => SettingsController());
 
 Objects are created only when needed.
+
+
+
+
+Common Usage
+Services (usually app-wide)
+Get.put(ApiServices());
+
+or
+
+Get.put(ApiServices(), permanent: true);
+
+because services are often needed throughout the app.
+
+Screen Controllers
+Get.lazyPut<HomeController>(() => HomeController());
+Get.lazyPut<LoginController>(() => LoginController());
+
+because they should be created when the screen opens.
+
+
+
+=>Quick Comparison
+Feature	                                 Get.put()	                             Get.lazyPut()
+
+Objectcreated immediately	               ✅ Yes	                              ❌ No
+Object created on first use	               ❌ No	                                  ✅ Yes
+Startup memory usage	                   Higher	                                Lower
+Best for	                               Global services	                      Screen controllers
+
+
+
+-> in main.dart
+Get.lazyPut<ApiServices>(()=>ApiServices());
+
+-> in UI
+final ApiServices apiServices=Get.find();    
