@@ -1,0 +1,18 @@
+Why not always use Get.put()?
+
+Suppose your app has:
+
+Get.put(AuthController());
+Get.put(ApiServices());
+Get.put(ProfileController());
+Get.put(SettingsController());
+
+All objects are created during startup even if the user never visits those screens.
+
+With:
+
+Get.lazyPut<AuthController>(() => AuthController());
+Get.lazyPut<ProfileController>(() => ProfileController());
+Get.lazyPut<SettingsController>(() => SettingsController());
+
+Objects are created only when needed.
